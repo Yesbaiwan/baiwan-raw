@@ -110,6 +110,7 @@ rule-providers:
     telegram_domain: { <<: *RuleSet_domain, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.mrs', path: ./rule_set/geosite/telegram.mrs }
     github_domain: { <<: *RuleSet_domain, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/github.mrs', path: ./rule_set/geosite/github.mrs }
     ai_domain: { <<: *RuleSet_domain, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs', path: ./rule_set/geosite/category-ai-!cn.mrs }
+    tiktok_domain: { <<: *RuleSet_domain, url: 'https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@ruleset/meta/domain/tiktok.mrs', path: ./rule_set/other_ruleset/tiktok.mrs }
     # 国内 IP
     china_ip: { <<: *RuleSet_ipcidr, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs', path: ./rule_set/geosite/china_ip.mrs }
 
@@ -152,6 +153,7 @@ rules:
     - RULE-SET,microsoft_domain,DIRECT
     - RULE-SET,google_domain,🚀 节点选择
     - RULE-SET,telegram_domain,🚀 节点选择
+    - RULE-SET,tiktok_domain,🚀 节点选择
 
     # 国内直连
     - RULE-SET,cn_domain,DIRECT
