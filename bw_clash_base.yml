@@ -126,6 +126,7 @@ rules:
     - DOMAIN-SUFFIX,immersivetranslate.com,🎯 全球直连
     - DOMAIN-SUFFIX,gh-proxy.com,🎯 全球直连
     - DOMAIN-SUFFIX,gh-proxy.org,🎯 全球直连
+    - DOMAIN-SUFFIX,open-design.ai,🎯 全球直连
     - RULE-SET,github_domain,🚀 节点选择
     - RULE-SET,ai_domain,🚀 节点选择
     - DOMAIN-SUFFIX,jable.tv,🚀 节点选择
