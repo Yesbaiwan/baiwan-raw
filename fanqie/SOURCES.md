@@ -3,7 +3,6 @@
 ## 目录文件
 
 - `fanqie_ads.list`：域名级规则，Shadowrocket 与 Clash/mihomo 共用
-- `fanqie_rewrite.module`：Shadowrocket 路径级规则，只处理共享 CDN 上的广告路径
 
 ## 帖子
 
@@ -59,12 +58,3 @@ gecko3.zijieapi.com / gecko5.zijieapi.com
 vcs.zijieapi.com
 imapi*.zijieapi.com
 ```
-
-本次优化：
-
-- 原有规则全部保留，未删除。
-- 新增广告视频 `-reading-ad.qznovelvod.com`。
-- 新增 `applog`、`misc` 的 `-hl/-lf/-lq` 变体。
-- 新增 `webcast5-open-`、`ecomuser.snssdk.com`、`mgsdk` 等漏拦域名。
-- 新增随机子域广告 CDN 后缀与第三方买量落地页。
-- 复查活跃来源后补入 `ad.toutiao.com`、`pangle.cn/com`、`byteurl.cn`、`toutiaocloud.com/net`、`ctobsnssdk.com`、`lf3-ad.searchpstatp.com`。
