@@ -1,31 +1,7 @@
-# 番茄小说去广告 · 域名级规则(每条规则的作用见各分区标题)
-#
-# 取舍
-#   不用 bytedance.com 整域 / sf*-ttcdn-tos.pstatp.com: 头条系大量正常资源在上面, 误杀面大。
-#   不用 IP-CIDR 段: 上游那几个 IP 是 2022 年的, 早已失效。
-#   不用 *toutiao* *byte* *stream* *misc* 这类裸关键词: 上游靠 $app=com.dragon.read 限定作用域才安全,
-#     我们的规则是全设备生效, 直接抄会打崩抖音等字节其他 App。
-#   不用 p*-reading.byteimg.com / lf3-reading.fqnovelpic.com / p*-novel-sign.byteimg.com / p*-luckycat*:
-#     疑似正文、封面、出版插图或金币图床, 证据不足, 宁可不拦。
-#   ecombdimg.com 不整域拦, 只拦 -aio 广告素材桶: 整域与抖音电商共用, 会坏商城图。
-#   ecombdapi.com 同样与抖音电商共用, 若同时用抖音商城且发现异常, 优先删这条。
-#   effect / is-lq / vas / security 这类 snssdk 上报: numiame 的模块里是注释掉的(疑似影响金币/登录),
-#     这里只保留上游 A/B 长期在用的 i/is/security-lq 等, 不再额外加。
-#   lf-normal-gr-sourcecdn.bytegecko.com: C 放行(完整排行榜用), numiame 拦, 冲突时选择放行保功能。
-#
-# 来源
-#   https://github.com/deezertidal/shadowrocket-rules    modules/fanqie.module           穿山甲/巨量主线
-#   https://github.com/honue/rules                      Loon/plugin/FanQieNovel.plugin  A 的超集
-#   https://github.com/changzhaoCZ/fqnovel-adrules      fqnovel-fxxk_ads v0.0.7         番茄屠龙刀, 含放行名单
-#   https://github.com/numiame/RULE-SET                 fqnovel.module / fqnovel.txt    2026 较新, 短剧与上报主机
-#   https://github.com/thNylHx/Tools                    Surge/Module/Blockads.sgmodule  番茄段(2026-10)
-#   https://github.com/zqzess/rule_for_quantumultX      AdguardHome/FanQieNovel.txt     2022 旧版, 仅对照
-#
-# 放行(故意不拦, 拦了坏功能): reading/security.snssdk.com、lf-fe.fqnovelstatic.com、
-#   lf-normal-gr-sourcecdn.bytegecko.com、api*-sinfnormal.fqnovel.com、
-#   api5-normal-sinfonlinec.fqnovel.com/reading/bookapi/、p*-novel1-sign.byteimg.com
+# 番茄小说 / 红果短剧去广告
+# 来源与说明见 SOURCES.md
 
-### 一、穿山甲 / 巨量广告 SDK(整段封)
+# 一、穿山甲 / 巨量广告 SDK
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com
 DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com
@@ -39,30 +15,45 @@ DOMAIN-SUFFIX,pglstatp-toutiao.com
 DOMAIN-SUFFIX,pglstatp-toutiao-b.com
 DOMAIN-SUFFIX,pglstatp-sdk-toutiao.com
 DOMAIN-SUFFIX,pglstatp-snssdk-toutiao.com
+DOMAIN-SUFFIX,pangle.io
+DOMAIN-SUFFIX,pangle.cn
+DOMAIN-SUFFIX,pangle.com
+DOMAIN-SUFFIX,ad.toutiao.com
+DOMAIN,pangolin.snssdk.com
 DOMAIN-SUFFIX,bytegoofy.com
 DOMAIN-SUFFIX,byteorge.com
 
-### 二、广告素材 / 签名
-# p3/p6/p9-ad-sign.byteimg.com 及后续新增线路; dy-sign 为抖音电商广告签名素材;
-# -aio 是电商广告素材桶; bytemaimg 是广告主素材
+# 二、广告素材 / 签名
 DOMAIN-KEYWORD,ad-sign.byteimg.com
+DOMAIN-KEYWORD,-ad.byteimg.com
 DOMAIN-KEYWORD,-dy-sign.byteimg.com
 DOMAIN-KEYWORD,-aio.ecombdimg.com
+DOMAIN-KEYWORD,mgsdk
+DOMAIN,p1-feedback.byteimg.com
+DOMAIN,p1-luckycatopen.byteimg.com
+DOMAIN,p21-ad-sg.ibyteimg.com
 DOMAIN,p3-developer.bytemaimg.com
+DOMAIN,lf3-ad.searchpstatp.com
+DOMAIN,sf3-ttcdn-tos.pstatp.com
 
-### 三、埋点 / 上报
-# 字节埋点全域: mon/mssdk/polaris/gecko/ads*-normal/bsync/abtest/minigame 等
+# 三、埋点 / 上报
 DOMAIN-KEYWORD,zijieapi.com
 DOMAIN,mssdk.volces.com
-# 番茄自有上报: log*/rtlog*-applog、mon*/abtest*-misc
 DOMAIN-KEYWORD,applog.fqnovel.com
+DOMAIN-KEYWORD,applog-hl.fqnovel.com
+DOMAIN-KEYWORD,applog-lf.fqnovel.com
+DOMAIN-KEYWORD,applog-lq.fqnovel.com
 DOMAIN-KEYWORD,misc.fqnovel.com
+DOMAIN-KEYWORD,misc-hl.fqnovel.com
+DOMAIN-KEYWORD,misc-lf.fqnovel.com
+DOMAIN-KEYWORD,misc-lq.fqnovel.com
 DOMAIN,dig.bdurl.net
 DOMAIN,dig.zjurl.cn
 DOMAIN,mon.snssdk.com
 DOMAIN,mcs.snssdk.com
 DOMAIN,vas-lf-x.snssdk.com
 DOMAIN,toblog.ctobsnssdk.com
+DOMAIN-SUFFIX,ctobsnssdk.com
 DOMAIN,is.snssdk.com
 DOMAIN,i.snssdk.com
 DOMAIN,i-lq.snssdk.com
@@ -71,20 +62,27 @@ DOMAIN,tnc3-alisc1.snssdk.com
 DOMAIN,tnc3-aliec2.snssdk.com
 DOMAIN,mon.toutiaocloud.net
 DOMAIN,mon.toutiaocloud.com
+DOMAIN-SUFFIX,toutiaocloud.com
+DOMAIN-SUFFIX,toutiaocloud.net
 DOMAIN,zlink.ugsdk.cn
 
-### 四、短剧 / 电商 / 归因
+# 四、短剧 / 电商 / 归因
 DOMAIN-SUFFIX,ecombdapi.com
 DOMAIN,activity-ag.awemeughun.com
 DOMAIN-SUFFIX,novelapp.ixigua.com
 DOMAIN-SUFFIX,default.ixigua.com
-# 阅读页内嵌短剧 CDN(不含放行的 lf-normal-gr-sourcecdn)
 DOMAIN-KEYWORD,webcast-cdn-tos-ncdn.bytegecko.com
 DOMAIN-SUFFIX,webcast-gr-sourcecdn.bytegecko.com
 DOMAIN,webcast-open.douyin.com
+DOMAIN-KEYWORD,webcast5-open-
 DOMAIN,p3-webcast-sign.douyinpic.com
 DOMAIN,p11-webcast-sign.douyinpic.com
-# 混淆命名的广告域(来源为 app 作用域通配, 这里只取唯一性高、不会误伤的词)
+DOMAIN,ecomuser.snssdk.com
+# 广告视频，正片 *-reading-video.qznovelvod.com 放行
+DOMAIN-KEYWORD,-reading-ad.qznovelvod.com
+DOMAIN,l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com
+DOMAIN,httpdns.volcengineapi.com
+DOMAIN,live-player-log-service.bytedance.com
 DOMAIN-KEYWORD,sealaly
 DOMAIN-KEYWORD,bsgslb
 DOMAIN-KEYWORD,0kkkkkt
@@ -92,8 +90,30 @@ DOMAIN-KEYWORD,cjjd14
 DOMAIN-KEYWORD,ietheivaicai
 DOMAIN-KEYWORD,siomxity
 DOMAIN-KEYWORD,qtaeixd
+# 随机子域广告 CDN
+DOMAIN-SUFFIX,comfylink.com
+DOMAIN-SUFFIX,ndcpp.com
+DOMAIN-SUFFIX,ydycdn.com
+DOMAIN-SUFFIX,wuchuyun.com
+DOMAIN-SUFFIX,xinqiucc.com
+DOMAIN-SUFFIX,qrstuvwxyzab.com
+DOMAIN-SUFFIX,wmzfylgdsz.com
+DOMAIN-SUFFIX,jomoxc.com
+DOMAIN-SUFFIX,kzgrbpzgr.com
+DOMAIN-SUFFIX,sjxydc.com
+# 第三方买量落地页 / 热更新
+DOMAIN-SUFFIX,quminglemei.com
+DOMAIN-SUFFIX,daztoutiao.cn
+DOMAIN,zttapk.bscgslb.com
+DOMAIN-SUFFIX,yingt.fun
+DOMAIN-SUFFIX,qiezibenpao.com
+DOMAIN-SUFFIX,tianwenca.com
+DOMAIN-SUFFIX,hbttl.cn
+DOMAIN-SUFFIX,byteurl.cn
+DOMAIN-KEYWORD,leads-fe
 
-### 五、App 内嵌第三方广告 SDK
+# 五、App 内嵌第三方广告 SDK
 DOMAIN,api.iegadp.qq.com
 DOMAIN,msync-im1-vip6-std.easemob.com
 DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net
+DOMAIN,praisewindow.ugsdk.cn
