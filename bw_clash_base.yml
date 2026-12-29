@@ -132,7 +132,14 @@ rules:
     - DOMAIN-SUFFIX,jable.tv,🚀 节点选择
     # =============================================
 
-    # 番茄小说去广告（专项域名规则，先于通用广告规则；不碰正文 API 与内容图）
+    # 番茄小说去广告、字节遥测上报
+    - DOMAIN,mcs.zijieapi.com,REJECT-DROP
+    - DOMAIN,mon.zijieapi.com,REJECT-DROP
+    - DOMAIN,pc-mon.zijieapi.com,REJECT-DROP
+    - DOMAIN,frontier.zijieapi.com,REJECT-DROP
+    - DOMAIN,tnc3-bjlgy.zijieapi.com,REJECT-DROP
+    - DOMAIN,tnc0-alisc1.zijieapi.com,REJECT-DROP
+    - DOMAIN,tnc0-aliec2.zijieapi.com,REJECT-DROP
     - RULE-SET,fanqie_ads,REJECT
 
     # 广告/骚扰拦截（anti-AD + SukkaLab）
